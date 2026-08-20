@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "text": "I was charged $49 twice this month for the same subscription, please refund the duplicate.",
+    "expected_category": "billing",
+    "note": "Clear billing issue, financial, should be high urgency"
+  },
+  {
+    "id": 2,
+    "text": "The app crashes every time I try to upload a file larger than 10MB.",
+    "expected_category": "bug",
+    "note": "Clear reproducible bug"
+  },
+  {
+    "id": 3,
+    "text": "It would be great if you could add a dark mode option in a future update.",
+    "expected_category": "feature",
+    "note": "Casual feature request, low urgency"
+  },
+  {
+    "id": 4,
+    "text": "asdkfj 1290348 !!! ??? what is this",
+    "expected_category": "other",
+    "note": "Not intelligible, should hit the when-unsure rule and land on other with low confidence"
+  },
+  {
+    "id": 5,
+    "text": "My card on file expired and I want to update my payment method before my renewal date.",
+    "expected_category": "billing",
+    "note": "Billing, but proactive rather than a complaint - normal urgency, not high"
+  },
+  {
+    "id": 6,
+    "text": "Can you tell me if you support single sign-on (SSO) with Okta? I can't find this in your docs.",
+    "expected_category": "other",
+    "note": "Ambiguous - it's a genuine question, not clearly a bug or a billing issue or a feature request. Good test of the when-unsure rule on a message that IS intelligible but doesn't fit cleanly."
+  },
+  {
+    "id": 7,
+    "text": "URGENT: production is down, none of our users can log in, this is costing us money every minute.",
+    "expected_category": "bug",
+    "note": "Clear bug, should be high urgency given explicit urgency language"
+  },
+  {
+    "id": 8,
+    "text": "Just wanted to say your support team was really helpful yesterday, thank you!",
+    "expected_category": "other",
+    "note": "Not billing/bug/feature at all - a compliment. Good test that the model doesn't force-fit into one of the three real categories"
+  }
+]
