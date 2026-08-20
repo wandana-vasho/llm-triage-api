@@ -2,12 +2,13 @@
 
 ## Environment constraint, stated honestly upfront
 
-This project was built in a sandboxed environment with an allowlisted
-set of outbound domains that does not include `openrouter.ai`. This
-shaped the whole build: I could write and fully test everything that
-doesn't require an actual model response, but the real classification
-quality (the actual eval score) could not be produced from here — it
-needs to run once, locally, with a real key.
+This project was first built in a sandboxed environment with an
+allowlisted set of outbound domains that did not include
+`openrouter.ai`. That shaped the initial build: everything that
+doesn't require an actual model response could be written and fully
+tested, but the real classification quality couldn't be produced from
+there. That constraint no longer applies — see "What happened next,
+on a real machine" below for how it was resolved.
 
 ## What was genuinely tested, and how
 
@@ -44,14 +45,26 @@ needs to run once, locally, with a real key.
   from that run is meaningless as a real score and is not reported as
   one anywhere in the README.
 
-## What still needs to happen on a real machine
+## What happened next, on a real machine
 
-Stage 0 and Stage 2 need a real OpenRouter key and real network
-access: getting one actual "ready" reply from the model, and running
-the real prompt against real messages to see if the answers actually
-look right. The eval score in the README is left as a fill-in
-placeholder rather than a fabricated number, specifically so it never
-gets mistaken for a real result.
+Stage 0 and Stage 2 were completed after this file was first written:
+a real OpenRouter key was set up, the "ready" checkpoint passed, and
+the actual `/triage` endpoint was run against a real message
+("I was charged twice for my subscription this month") — it correctly
+returned `category: billing, urgency: high, confidence: 0.95`. The
+full 8-case eval was then run for real: **7/8 (88%)**, with one
+honest miss on a genuinely ambiguous case (#6, detailed in the
+README). That real score replaced the placeholder that used to be
+here — it is not fabricated, and the one failure is reported exactly
+as it happened rather than smoothed over.
+
+A real bug was also caught in this phase: the live server initially
+crashed with `KeyError: 'LLM_BASE_URL'` because `src/main.py` never
+actually called `load_dotenv()` — the throwaway Stage-0 test script
+did, but the real application didn't, so `.env` was silently never
+read by the actual server. Fixed by adding `load_dotenv()` to the top
+of `src/main.py`. This is exactly the kind of gap that only shows up
+when you run the real thing instead of just reading the code.
 
 ## A design decision worth explaining
 
